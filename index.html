@@ -1,48 +1,109 @@
-<!doctype html>
-<html lang="pt-BR" data-theme="light">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
-    <title>Modelo de Jogo — Jogos VR</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <div class="app">
-      <header class="top">
-        <div>
-          <span class="kicker">Modelo</span>
-          <h1 id="title">Clique no Alvo</h1>
-          <p class="subtitle">Troque este jogo pelo seu. O contrato já está pronto.</p>
-        </div>
-        <button id="restart" class="btn" type="button">Reiniciar</button>
-      </header>
-
-      <main>
-        <div class="hud">
-          <span class="pill">Alvos: <strong id="score">0</strong>/<span id="total">10</span></span>
-          <span class="pill">Tempo: <strong id="timer">0,0s</strong></span>
-        </div>
-
-        <div id="board" class="board" aria-label="Área do jogo">
-          <p id="start-hint" class="start-hint">Clique no alvo para começar</p>
-        </div>
-      </main>
-
-      <footer class="bottom">
-        <p>Este é o arquivo <code>game.js</code>. Leia os comentários e adapte.</p>
-      </footer>
-    </div>
-
-    <div id="result" class="overlay" hidden>
-      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="result-title">
-        <div class="modal-icon" aria-hidden="true">🎯</div>
-        <h2 id="result-title">Muito bem!</h2>
-        <p id="result-text">Você concluiu o jogo.</p>
-        <button id="play-again" class="btn btn-primary full" type="button">Jogar de novo</button>
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chuva de Tabuada</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container-jogo" id="container-jogo">
+    <!-- Cabeçalho com placar e controles -->
+    <header class="cabecalho">
+      <div class="titulo-area">
+        <h1>Chuva de Tabuada</h1>
+        <span class="subtitulo">Matemática • 8º C</span>
       </div>
-    </div>
+      <div class="controles-topo">
+        <button id="btn-tema" class="btn-icone" type="button" aria-label="Alternar tema claro ou escuro" title="Mudar tema">
+          🌓
+        </button>
+      </div>
+    </header>
 
-    <script src="game.js"></script>
-  </body>
+    <!-- Barra de status da partida -->
+    <section class="painel-status" aria-live="polite">
+      <div class="status-item">
+        <span class="rotulo">Rodada</span>
+        <strong id="texto-rodada">1 / 10</strong>
+      </div>
+      <div class="status-item destaque-conta">
+        <span class="rotulo">Resolva</span>
+        <strong id="texto-conta">Pronto?</strong>
+      </div>
+      <div class="status-item">
+        <span class="rotulo">Pontos</span>
+        <strong id="texto-pontos">0</strong>
+      </div>
+    </section>
+
+    <!-- Área principal onde os materiais caem -->
+    <section class="arena" id="arena" aria-label="Área do jogo com 3 pistas">
+      <!-- Fundo estrelado retrô -->
+      <div class="estrelas" aria-hidden="true"></div>
+
+      <!-- Divisórias das 3 pistas -->
+      <div class="pistas-fundo" aria-hidden="true">
+        <div class="pista-coluna"></div>
+        <div class="pista-coluna"></div>
+        <div class="pista-coluna"></div>
+      </div>
+
+      <!-- Camada onde os materiais escolares (lápis, caderno, estojo) aparecem -->
+      <div class="camada-itens" id="camada-itens"></div>
+
+      <!-- Mochila controlada pelo jogador -->
+      <div class="mochila-jogador" id="mochila-jogador" data-pista="1" aria-label="Mochila na pista do meio">
+        <div class="mochila-desenho" aria-hidden="true">
+          <div class="mochila-alca"></div>
+          <div class="mochila-corpo">
+            <div class="mochila-bolso"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mensagem de explicação rápida após cada rodada -->
+      <div class="aviso-feedback escondido" id="aviso-feedback" role="status" aria-live="assertive">
+        <p id="texto-feedback"></p>
+      </div>
+
+      <!-- Tela inicial sobreposta -->
+      <div class="tela-sobreposta" id="tela-inicio">
+        <div class="cartao-modal">
+          <h2>Pronto para o desafio?</h2>
+          <p>Lápis, cadernos e estojos vão cair do céu com números.</p>
+          <p>Mova a mochila para a pista com o <strong>resultado certo</strong> da tabuada!</p>
+          <p class="dica-teclado">Use os botões abaixo ou as setas ⬅️ ⬇️ ➡️ do teclado.</p>
+          <button id="btn-iniciar" class="btn-principal" type="button">Começar Jogo</button>
+        </div>
+      </div>
+
+      <!-- Tela final com resultado -->
+      <div class="tela-sobreposta escondido" id="tela-fim">
+        <div class="cartao-modal">
+          <h2 id="titulo-fim">Fim de Jogo!</h2>
+          <p class="placar-final">Você fez <strong id="pontos-finais">0</strong> de <strong id="pontos-maximos">100</strong> pontos!</p>
+          <p id="mensagem-final" class="mensagem-desempenho"></p>
+          <button id="btn-reiniciar" class="btn-principal" type="button">Jogar Novamente</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Botões grandes para escolher a pista (mínimo 44px de altura) -->
+    <nav class="controles-pista" aria-label="Mover mochila entre as pistas">
+      <button type="button" class="btn-pista" data-alvo="0" id="btn-pista-0">
+        ⬅️ Esquerda
+      </button>
+      <button type="button" class="btn-pista ativo" data-alvo="1" id="btn-pista-1">
+        ⬇️ Meio
+      </button>
+      <button type="button" class="btn-pista" data-alvo="2" id="btn-pista-2">
+        Direita ➡️
+      </button>
+    </nav>
+  </main>
+
+  <script src="game.js"></script>
+</body>
 </html>
+

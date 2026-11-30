@@ -1,16 +1,17 @@
+
 {
-  "slug": "meu-jogo",
-  "title": "Nome do meu jogo",
-  "author": "Seu nome",
-  "authorClass": "Sua turma",
+  "slug": "chuva-de-tabuada",
+  "title": "Chuva de Tabuada",
+  "author": "Giullia Raphaela",
+  "authorClass": "8º C",
   "discipline": "Matemática",
-  "grades": ["6º", "7º"],
-  "tags": ["palavra-chave", "outra-palavra"],
-  "description": "Uma frase curta que explica o que o jogo ensina.",
-  "instructions": "Como jogar, em uma ou duas frases.",
-  "duration": 5,
+  "grades": ["6º ano", "7º ano", "8º ano", "9º ano"],
+  "tags": ["matemática", "tabuada", "multiplicação", "raciocínio"],
+  "description": "Mova a mochila entre as três pistas para pegar os lápis, cadernos e estojos com o resultado certo da tabuada antes que caiam.",
+  "instructions": "Use os botões Esquerda, Meio e Direita (ou as setas do teclado) para posicionar a mochila na pista com a resposta correta da multiplicação em cada uma das 10 rodadas.",
+  "duration": "2 a 4 minutos",
   "version": "1.0.0",
   "entry": "index.html",
   "cover": "cover.svg",
-  "createdAt": "2026-11-02"
+  "createdAt": "2026-11-30"
 }
